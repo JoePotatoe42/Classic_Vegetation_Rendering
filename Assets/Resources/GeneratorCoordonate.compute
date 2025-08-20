@@ -1,0 +1,31 @@
+﻿#pragma kernel InitializeGrass
+Texture2D<float4> _Heightmap;
+SamplerState sampler_Heightmap;
+
+RWStructuredBuffer<float4> _GrassPositionsBuffer;
+#define PI 3.14159265358979323846
+int _Dimension, _Scale;
+
+[numthreads(8,8,1)]
+void InitializeGrass(uint3 id : SV_DispatchThreadID) {
+    if (id.x < uint(_Dimension) && id.y < uint(_Dimension)) {
+        
+        
+        float4 pos = 0.0f;
+        float2 uv = (id.xy) / float2(_Dimension, _Dimension); // or (float2)_Dimension
+        pos.xz = (id.xy - float(_Dimension) * 0.5) * (1.0f / float(_Scale));
+        //colectarea datelor de culoare din textura de zgomot
+        float4 height = _Heightmap.SampleLevel(sampler_Heightmap, uv,0);
+        pos.y = 0.5f;
+        //pos.w reprezinta valoarea din textura cu care va fi inmultita inaltimea modelului vegetatiei
+        pos.w =  1;
+        
+        //interesting variation:
+       //pos.x += abs(max(height[pos.x] * 0.3 - 1.0, height.y)) + 0.2;
+       //pos.z += abs(sin(min((height[pos.z] - 0.3) * 0.75, height.y)) * PI) + 0.5;
+        pos.w += height.y * 2;
+        
+
+        _GrassPositionsBuffer[id.x + id.y * _Dimension] = pos;
+    }
+}

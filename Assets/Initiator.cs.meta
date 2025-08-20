@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 47134b66cbe681642a7512dbacbf9aec
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - grassMaterial: {instanceID: 0}
+  - grassMesh: {instanceID: 0}
+  - noiseTexture: {fileID: 2800000, guid: ac133bf3a03ba104fa671f539f1f22dc, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
